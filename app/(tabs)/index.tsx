@@ -1,98 +1,75 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
+import { getDB } from '@/functions/dbfunction';
+import { Username } from '@/functions/inputTest';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+const [usernameV,setusernameV] = useState("") 
+const [passwordV,setpasswordV] = useState("") 
+ const db =  getDB()
+const router  = useRouter() ;
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+   <View style = {styles.Maincontainer} >
+      <TextInput style = {styles.input}    placeholder='enter ur name' 
+       onChangeText={(e) => (setusernameV(e))}  />
+       <TextInput style = {styles.input}    placeholder='enter ur password'
+       onChangeText={(e) => (setpasswordV(e))}
+        /> 
+       <TouchableOpacity style={styles.button} onPress={()=>{
+        if(Username(usernameV) ){
+            router.push("/managerplace")
+        }
+ 
+       } } >
+
+  <Text style={styles.buttonText}> Log In</Text>
+</TouchableOpacity>
+   </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+export const  styles = StyleSheet.create({
+  Maincontainer : {
+    color : "#E5E4E2",
+    flex : 1 , 
+    height : "100%" ,
+    backgroundColor : "#36454F",
+    display : "flex" ,
+    justifyContent : "center" , 
+    alignItems : "center"
+  }
+  ,  
+  input  : {
+    color : "#E5E4E2" , 
+    fontSize : 25 , 
+    borderColor: '#708090', // Sets the color of the border
+    borderWidth: 2,     // Sets the width of the border
+    padding: 20,        // Adds some padding inside the border
+    marginBottom: 20,
+    borderRadius : 20 ,
+    minWidth : "40%" ,
+  } 
+  ,
+  button: {
+        marginBottom: 20,
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderWidth: 1,
+    backgroundColor: '#8A9A5B',
+    borderColor: '#8A9A5B', 
+    minWidth   : "30%" , 
+    minHeight  : 75
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+  buttonText: {
+    fontSize: 17,
+    lineHeight: 24,
+    fontWeight: '400',
+    color: '#fff',
+    fontFamily : "Inter_700Bold" ,
+    letterSpacing : 2,
+  }
+})
+
