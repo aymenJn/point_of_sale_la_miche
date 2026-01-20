@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 12,
     marginBottom : 30,
-
+maxWidth : 100
    
   },
   appButtonPressed: {

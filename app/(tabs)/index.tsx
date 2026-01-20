@@ -18,7 +18,7 @@ const router  = useRouter() ;
         /> 
        <TouchableOpacity style={styles.button} onPress={()=>{
         if(Username(usernameV) ){
-            router.push("/managerplace")
+            router.push("/managerplace/Menu")
         }
  
        } } >
